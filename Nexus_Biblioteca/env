@@ -1,0 +1,36 @@
+#--------------------------------------------------------------------
+# ENVIRONMENT (production / development)
+#--------------------------------------------------------------------
+CI_ENVIRONMENT = production
+
+#--------------------------------------------------------------------
+# APP
+# O sistema auto-detecta a URL caso deixado em branco.
+# Se desejar definir manualmente, informe a URL com barra final:
+# Exemplo: app.baseURL = 'http://seusite.infinityfreeapp.com/'
+#--------------------------------------------------------------------
+# app.baseURL = ''
+
+#--------------------------------------------------------------------
+# BANCO DE DADOS - INFINITYFREE
+# Copie esses dados exatamente como constam no painel do InfinityFree:
+# (cPanel / VistaPanel -> MySQL Databases)
+#
+# Para ativar, descomente removendo o '#' no início das linhas abaixo:
+#--------------------------------------------------------------------
+ database.default.hostname = sql208.infinityfree.com
+ database.default.database = if0_43513005_biblioteca
+ database.default.username = if0_43513005
+ database.default.password = ivTizWocXh
+ database.default.DBDriver = MySQLi
+ database.default.DBPrefix =
+ database.default.port = 3306
+
+#--------------------------------------------------------------------
+# CONFIGURAÇÃO LOCAL / PADRÃO
+#--------------------------------------------------------------------
+# database.default.hostname = 127.0.0.1
+# database.default.database = biblioteca
+# database.default.username = root
+# database.default.password =
+# database.default.DBDriver = MySQLi

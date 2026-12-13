@@ -1,0 +1,22 @@
+# ======================================================================
+# Configuração Apache para Hospedagem InfinityFree (htdocs)
+# Projeto: Nexus Biblioteca
+# ======================================================================
+
+# Desativa listagem de arquivos nos diretórios
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Bloqueia acesso direto a pastas internas e arquivos confidenciais
+    RewriteRule ^(app|system|writable|tests)/ - [F,L,NC]
+    RewriteRule ^(\.env|env|composer\.(json|lock)|spark|phpunit\.dist\.xml|README\.md|LICENSE|banco_infinityfree\.sql) - [F,L,NC]
+
+    # Se a requisição já estiver apontando para a pasta public/, não reescreve
+    RewriteRule ^public/ - [L]
+
+    # Redireciona todas as demais requisições para a pasta public/
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L,QSA]
+</IfModule>
