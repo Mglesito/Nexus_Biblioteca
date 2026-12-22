@@ -672,14 +672,25 @@ tbody tr:hover{
 }
 
 .tbl-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
   background:var(--white);
   border:1px solid var(--line);
   color:var(--ink);
-  padding:6px 10px;
+  padding:6px 12px;
   font-family:'IBM Plex Mono',monospace;
-  font-size:10px;
+  font-size:11px;
+  font-weight:500;
   text-transform:uppercase;
-  margin-right:5px;
+  text-decoration:none;
+  white-space:nowrap;
+  line-height:1.2;
+  border-radius:3px;
+  cursor:pointer;
+  vertical-align:middle;
+  transition:all .15s ease;
+  box-sizing:border-box;
 }
 
 .tbl-btn:hover{
@@ -687,9 +698,54 @@ tbody tr:hover{
   color:var(--green-dark);
 }
 
+.tbl-btn.danger{
+  color:#c62828;
+  border-color:#ef9a9a;
+  background:#fff;
+}
+
 .tbl-btn.danger:hover{
-  border-color:var(--danger);
-  color:var(--danger);
+  background:#d32f2f;
+  border-color:#d32f2f;
+  color:#fff;
+}
+
+.tbl-btn.success{
+  background:#2e7d32;
+  border-color:#2e7d32;
+  color:#fff;
+}
+
+.tbl-btn.success:hover{
+  background:#1b5e20;
+  border-color:#1b5e20;
+  color:#fff;
+}
+
+.tbl-btn.info{
+  background:#1976d2;
+  border-color:#1976d2;
+  color:#fff;
+}
+
+.tbl-btn.info:hover{
+  background:#1565c0;
+  border-color:#1565c0;
+  color:#fff;
+}
+
+.actions-group{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:nowrap;
+  white-space:nowrap;
+}
+
+td:has(.tbl-btn),
+th.th-actions,
+td.td-actions{
+  white-space:nowrap;
 }
 
 /* PANELS / FORMS */

@@ -17,7 +17,9 @@ class LivroController extends BaseController
     }
     public function index()
     {
-        $this->verificarBibliotecario();
+        if ($redirect = $this->verificarBibliotecario()) {
+            return $redirect;
+        }
 
         return view('livro/cadastro-livro');
     }

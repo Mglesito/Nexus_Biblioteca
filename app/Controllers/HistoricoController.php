@@ -17,7 +17,9 @@ class HistoricoController extends BaseController
 
     public function index()
     {
-        $this->verificarBibliotecario();
+        if ($redirect = $this->verificarBibliotecario()) {
+            return $redirect;
+        }
 
         $historico = $this->HistoricoModel->listarHistorico();
 

@@ -99,7 +99,7 @@
             <th>Livro</th>
             <th>Devolução</th>
             <th>Status</th>
-            <th>Ações</th>
+            <th style="width: 170px; min-width: 170px; text-align: center;">Ações</th>
           </tr>
         </thead>
         <tbody>
@@ -138,14 +138,16 @@
                   <?php endif; ?>
                 </td>
 
-                <td>
+                <td style="white-space: nowrap; text-align: center;">
                   <?php if ($Emprestimo['devolvido'] == 0): ?>
-                    <a href="<?= site_url('bibliotecario/emprestimos/devolver/' . $Emprestimo['id']) ?>" class="tbl-btn" style="background-color: #4caf50;">
-                      Devolver
-                    </a>
-                    <a href="<?= site_url('bibliotecario/emprestimos/adicionarDias/' . $Emprestimo['id']) ?>" class="tbl-btn" style="background-color: #2196f3;">
-                      +7 dias
-                    </a>
+                    <div class="actions-group">
+                      <a href="<?= site_url('bibliotecario/emprestimos/devolver/' . $Emprestimo['id']) ?>" class="tbl-btn success">
+                        Devolver
+                      </a>
+                      <a href="<?= site_url('bibliotecario/emprestimos/adicionarDias/' . $Emprestimo['id']) ?>" class="tbl-btn info">
+                        +7 dias
+                      </a>
+                    </div>
                   <?php else: ?>
                     <span style="color: var(--ink-soft);">-</span>
                   <?php endif; ?>

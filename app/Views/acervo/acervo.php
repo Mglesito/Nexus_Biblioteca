@@ -61,7 +61,7 @@
             <th>Título</th>
             <th>Exemplar</th>
             <th>Status</th>
-            <th>Ações</th>
+            <th style="width: 130px; min-width: 130px; text-align: center;">Ações</th>
           </tr>
         </thead>
         <?php if (!empty($Acervo)): ?>
@@ -74,7 +74,7 @@
                     <td><?= esc($Livro['titulo']) ?></td>
                     <td><?= esc($Livro['exemplar']) ?></td>
                     <td><?= esc($Livro['status']) ?></td>
-                    <td>
+                    <td style="white-space: nowrap; text-align: center;">
                       <a href="<?= site_url('bibliotecario/emprestimos?registro=' . esc($Livro['registro'])) ?>" class="tbl-btn">
                         Emprestar
                       </a>

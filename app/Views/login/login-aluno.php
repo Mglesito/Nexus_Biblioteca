@@ -33,11 +33,11 @@
         <?= form_open('login/verificar_usuario') ?>
         <div class="field">
           <label for="login-user">CPF</label>
-          <input id="login-user" name="cpf" type="text" placeholder="000.000.000-00" autocomplete="username" required>
+          <input id="login-user" name="cpf" type="text" placeholder="000.000.000-00" autocomplete="username" maxlength="14" inputmode="numeric" required>
         </div>
         <div class="field">
           <label for="login-pass">Senha</label>
-          <input id="login-pass" name="senha" type="text" placeholder="••••••••" autocomplete="current-password"
+          <input id="login-pass" name="senha" type="password" placeholder="••••••••" autocomplete="current-password"
             required>
         </div>
         <button type="submit" class="btn-primary">Entrar</button>
@@ -45,6 +45,26 @@
       </div>
     </div>
   </div>
+  <script>
+    const cpfInput = document.getElementById('login-user');
+    if (cpfInput) {
+      cpfInput.addEventListener('input', function (e) {
+        // Limita a apenas números e no máximo 11 dígitos
+        let digits = e.target.value.replace(/\D/g, '').slice(0, 11);
+        
+        // Aplica a máscara visual 000.000.000-00
+        if (digits.length > 9) {
+          e.target.value = digits.replace(/^(\d{3})(\d{3})(\d{3})(\d{1,2})$/, '$1.$2.$3-$4');
+        } else if (digits.length > 6) {
+          e.target.value = digits.replace(/^(\d{3})(\d{3})(\d{1,3})$/, '$1.$2.$3');
+        } else if (digits.length > 3) {
+          e.target.value = digits.replace(/^(\d{3})(\d{1,3})$/, '$1.$2');
+        } else {
+          e.target.value = digits;
+        }
+      });
+    }
+  </script>
   <?php if (session()->getFlashdata('error')): ?>
     <script>
       alert("<?= esc(session()->getFlashdata('error')) ?>");

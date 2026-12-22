@@ -101,7 +101,7 @@
             <th>Local</th>
             <th>Aquisição</th>
             <th>Gênero</th>
-            <th>Ação</th>
+            <th style="width: 150px; min-width: 150px; text-align: center;">Ações</th>
           </tr>
         </thead>
         <tbody>
@@ -123,10 +123,12 @@
                 <td><?= esc($t['local']) ?></td>
                 <td><?= esc($t['tipo_aquisicao']) ?></td>
                 <td><?= esc($t['codigo_genero']) ?></td>
-                <td>
-                  <a class="tbl-btn" href="<?= site_url('bibliotecario/tombo/editar/' . $t['registro']) ?>">Editar</a>
-                  <a class="tbl-btn" href="<?= site_url('bibliotecario/tombo/excluir/' . $t['registro']) ?>"
-                    onclick="return confirm('Excluir este tombo?')">Excluir</a>
+                <td style="white-space: nowrap; text-align: center;">
+                  <div class="actions-group">
+                    <a class="tbl-btn" href="<?= site_url('bibliotecario/tombo/editar/' . $t['registro']) ?>">Editar</a>
+                    <a class="tbl-btn danger" href="<?= site_url('bibliotecario/tombo/excluir/' . $t['registro']) ?>"
+                      onclick="return confirm('Excluir este tombo?')">Excluir</a>
+                  </div>
                 </td>
               </tr>
             <?php endforeach; ?>

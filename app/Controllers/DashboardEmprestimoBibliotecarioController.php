@@ -26,7 +26,9 @@ class DashboardEmprestimoBibliotecarioController extends BaseController
     }
     public function index()
     {
-        $this->verificarBibliotecario();
+        if ($redirect = $this->verificarBibliotecario()) {
+            return $redirect;
+        }
 
         $Emprestimos = $this->EmprestimoModel->listarComDados();
 

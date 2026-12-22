@@ -23,7 +23,9 @@ class DashboardBibliotecarioController extends BaseController
 
     public function index()
     {
-        $this->verificarBibliotecario();
+        if ($redirect = $this->verificarBibliotecario()) {
+            return $redirect;
+        }
 
         // Dados dos livros
         $totalLivros = $this->LivroModel->totalLivros();

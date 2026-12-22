@@ -28,8 +28,8 @@ class LoginController extends BaseController
     }
 
     public function verificar_usuario(){
-        $cpf = $this->request->getPost('cpf');
-        $senha = $this->request->getPost('senha');
+        $cpf = preg_replace('/\D/', '', (string) $this->request->getPost('cpf'));
+        $senha = (string) $this->request->getPost('senha');
         if($this->procurar($cpf) === null){
             return redirect()->to('/login')->with('error', 'Este usuario não existe.');
         }else{

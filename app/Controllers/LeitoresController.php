@@ -12,14 +12,16 @@ class LeitoresController extends BaseController
     private $AlunoModel;
     private $EmprestimoModel;
     
-    public function __contruct(){
+    public function __construct(){
         $this->AlunoModel = new AlunoModel();
         $this->EmprestimoModel = new EmprestimoModel();
     }
     
     public function index()
     {
-        $this->verificarBibliotecario();
+        if ($redirect = $this->verificarBibliotecario()) {
+            return $redirect;
+        }
 
         // Buscar alunos com empréstimos ativos
         $leitoresAtivos = $this->getLeitoresComEmprestimosAtivos();

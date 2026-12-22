@@ -40,7 +40,7 @@ class App extends BaseConfig
      * something else. If you have configured your web server to remove this file
      * from your site URIs, set this variable to an empty string.
      */
-    public string $indexPage = 'index.php';
+    public string $indexPage = '';
 
     /**
      * --------------------------------------------------------------------------
@@ -199,4 +199,16 @@ class App extends BaseConfig
      * @see http://www.w3.org/TR/CSP/
      */
     public bool $CSPEnabled = false;
+
+    public function __construct()
+    {
+        parent::__construct();
+
+        // Se baseURL não foi explicitamente definido no .env ou for o localhost:8080 padrão,
+        // detecta automaticamente o domínio atual (InfinityFree ou localhost)
+        if (isset($_SERVER['HTTP_HOST']) && ($this->baseURL === 'http://localhost:8080/' || empty($this->baseURL))) {
+            $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https://' : 'http://';
+            $this->baseURL = $scheme . $_SERVER['HTTP_HOST'] . '/';
+        }
+    }
 }

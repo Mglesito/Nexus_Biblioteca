@@ -14,7 +14,9 @@ class AcervoController extends BaseController
     }
     public function index()
     {
-        $this->verificarBibliotecario();
+        if ($redirect = $this->verificarBibliotecario()) {
+            return $redirect;
+        }
 
         $Acervo = $this->LivroController->listar();
 

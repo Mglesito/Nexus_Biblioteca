@@ -21,15 +21,16 @@ class Database extends Config
 
     /**
      * The default database connection.
+     * Dica para InfinityFree: você pode preencher os dados abaixo diretamente ou no arquivo .env
      *
      * @var array<string, mixed>
      */
     public array $default = [
         'DSN'          => '',
-        'hostname'     => '127.0.0.1',
-        'username'     => 'root',
-        'password'     => '',
-        'database'     => 'biblioteca',
+        'hostname'     => '127.0.0.1', // No InfinityFree: ex.: sql100.infinityfree.com
+        'username'     => 'root',      // No InfinityFree: ex.: if0_12345678
+        'password'     => '',          // No InfinityFree: sua senha do painel
+        'database'     => 'biblioteca',// No InfinityFree: ex.: if0_12345678_biblioteca
         'DBDriver'     => 'MySQLi',
         'DBPrefix'     => '',
         'pConnect'     => false,

@@ -19,7 +19,9 @@ class TomboController extends BaseController
 
     public function index()
     {
-        $this->verificarBibliotecario();
+        if ($redirect = $this->verificarBibliotecario()) {
+            return $redirect;
+        }
 
         $Tombo = $this->listar();
         echo view('tombo/tombo', [
